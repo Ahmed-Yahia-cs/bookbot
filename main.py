@@ -1,0 +1,34 @@
+import sys
+from stats import count_words, count_character, sort_character_counts
+
+
+def get_book_text(booke_path):
+    with open(booke_path, "r", encoding="utf-8") as file:
+        text = file.read()
+    return text
+
+
+def main():
+    if len(sys.argv) != 2:
+        print("Usage: python3 main.py <path_to_book>")
+        sys.exit(1)
+
+    book_path = sys.argv[1]
+    book_text = get_book_text(book_path)
+    word_count = count_words(book_text)
+    char_count = count_character(book_text)
+    sorted_chars = sort_character_counts(char_count)
+
+    print("============ BOOKBOT ============")
+    print(f"Analyzing book found at {book_path}...")
+    print("----------- Word Count ----------")
+    print(f"Found {word_count} total words")
+    print("--------- Character Count -------")
+    for char_dict in sorted_chars:
+        if char_dict["char"].isalpha():
+            print(f"{char_dict['char']}: {char_dict['num']}")
+    print("============= END ===============")
+
+
+if __name__ == "__main__":
+    main()
